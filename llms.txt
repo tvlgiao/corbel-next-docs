@@ -1,0 +1,20 @@
+---
+layout: null
+permalink: /llms.txt
+---
+# Corbel for Next.js
+
+> Corbel is a headless Shopify storefront for Next.js by PapaThemes, built on Vercel Shop. Corbel Lite is free on GitHub. Corbel Pro is the full theme, sold as a zip download.
+
+- [Corbel Pro]({{ site.pro_url }}): product page and price
+- [Corbel Lite]({{ site.lite_url }}): free edition
+- [Corbel Lite source]({{ site.lite_repo }})
+- [Pro demo]({{ site.pro_demo }})
+- [Lite demo]({{ site.lite_demo }})
+{% for group in site.data.nav %}
+## {{ group.title }}
+
+{% for item in group.items -%}
+- [{{ item.title }}]({{ item.url | absolute_url }})
+{% endfor %}
+{%- endfor %}

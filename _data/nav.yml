@@ -1,0 +1,24 @@
+- title: Start here
+  items:
+    - { title: Overview, url: / }
+    - { title: Lite or Pro, url: /lite-or-pro/ }
+- title: Corbel Pro
+  items:
+    - { title: Deploy in 5 minutes, url: /pro/deploy-in-5-minutes/ }
+    - { title: Getting started, url: /pro/getting-started/ }
+    - { title: Configuration, url: /pro/configuration/ }
+    - { title: Shopify content, url: /pro/shopify-content/ }
+    - { title: Customization, url: /pro/customization/ }
+    - { title: Troubleshooting, url: /pro/troubleshooting/ }
+- title: Corbel Lite (free)
+  items:
+    - { title: Deploy in 5 minutes, url: /lite/deploy-in-5-minutes/ }
+    - { title: Getting started, url: /lite/getting-started/ }
+    - { title: Configuration, url: /lite/configuration/ }
+    - { title: Shopify content, url: /lite/shopify-content/ }
+    - { title: Customization, url: /lite/customization/ }
+    - { title: Troubleshooting, url: /lite/troubleshooting/ }
+- title: Help
+  items:
+    - { title: Release notes, url: /release-notes/ }
+    - { title: Support, url: /support/ }

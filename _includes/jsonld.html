@@ -1,0 +1,15 @@
+{%- comment -%} Structured data for search engines and AI assistants. {%- endcomment -%}
+{%- if page.title and page.url != '/404.html' %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": {{ page.title | jsonify }},
+  "description": {{ page.lead | default: site.description | strip_html | jsonify }},
+  "url": {{ page.url | absolute_url | jsonify }},
+  "inLanguage": {{ site.lang | jsonify }},
+  "about": {"@type": "SoftwareApplication", {% if page.edition == 'lite' %}"name": "Corbel Lite for Next.js", "url": {{ site.lite_url | jsonify }}{% else %}"name": "Corbel for Next.js", "url": {{ site.pro_url | jsonify }}{% endif %}, "applicationCategory": "WebApplication", "operatingSystem": "Node.js"},
+  "publisher": {"@type": "Organization", "name": "PapaThemes", "url": "https://papathemes.com/"}
+}
+</script>
+{%- endif %}

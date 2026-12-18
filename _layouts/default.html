@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="{{ site.lang | default: 'en-US' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {%- if page.title and page.url != '/' %}
+  <title>{{ page.title }}{% if page.edition == 'pro' %} (Corbel Pro){% elsif page.edition == 'lite' %} (Corbel Lite){% endif %} | {{ site.title }}</title>
+  {%- else %}
+  <title>{{ site.title }}</title>
+  {%- endif %}
+  <meta name="description" content="{{ page.description | default: page.lead | default: site.description | strip_html | strip_newlines | escape }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+  <link rel="alternate" type="text/plain" title="LLM-friendly summary" href="{{ '/llms.txt' | relative_url }}">
+  {%- include jsonld.html %}
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18590867349"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'],wait_for_update:500});gtag('js',new Date());gtag('config','AW-18590867349');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="{{ '/' | relative_url }}">
+        <span class="brand__name">{{ site.theme_name }}</span>
+        <span class="brand__sub">documentation</span>
+      </a>
+      <nav class="header-links" aria-label="Help">
+        <a class="header-links__demo" href="{{ site.pro_demo }}">Pro demo</a>
+        <a class="header-links__demo" href="{{ site.lite_demo }}">Lite demo</a>
+        <a href="{{ '/support/' | relative_url }}"{% if page.url == '/support/' %} aria-current="page"{% endif %}>Support</a>
+        <a class="button button--small" href="{{ site.contact_url }}">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="layout">
+    <details class="sidebar" id="docs-nav" open>
+      <summary class="sidebar__toggle">Documentation menu</summary>
+      <nav aria-label="Documentation">
+        {%- for group in site.data.nav %}
+        <p class="sidebar__heading">{{ group.title }}</p>
+        <ul>
+          {%- for item in group.items %}
+          <li><a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
+          {%- endfor %}
+        </ul>
+        {%- endfor %}
+      </nav>
+    </details>
+
+    <main id="main" class="content" tabindex="-1">
+      <article>
+        {%- if page.edition %}<p class="edition edition--{{ page.edition }}">{% if page.edition == 'pro' %}Corbel Pro{% else %}Corbel Lite{% endif %}</p>{% endif %}
+        {%- if page.title %}<h1>{{ page.title }}</h1>{% endif %}
+        {%- if page.lead %}<p class="lead">{{ page.lead }}</p>{% endif %}
+        {{ content }}
+      </article>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <p>{{ site.theme_name }}, by {{ site.theme_author }}. &copy; {{ site.time | date: '%Y' }} {{ site.theme_author }}.</p>
+    <p><a href="{{ site.pro_url }}">Get Corbel Pro</a> · <a href="{{ site.lite_url }}">Get Corbel Lite free</a> · <a href="{{ '/support/' | relative_url }}">Support</a> · <a href="{{ site.contact_url }}">Contact PapaThemes</a> · <a href="{{ '/release-notes/' | relative_url }}">Release notes</a></p>
+  </footer>
+  <script>
+    // Collapse the menu by default on small screens; it stays a native <details> so it works without this script.
+    (function () {
+      var nav = document.getElementById('docs-nav');
+      if (nav && window.matchMedia('(max-width: 59.99em)').matches) nav.removeAttribute('open');
+    })();
+  </script>
+  {%- if page.scripts %}{% for s in page.scripts %}
+  <script src="{{ s | relative_url }}" defer></script>
+  {%- endfor %}{% endif %}
+</body>
+</html>
