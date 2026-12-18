@@ -17,13 +17,9 @@ Public documentation for Corbel Pro and Corbel Lite, the headless Shopify storef
 ## Check before you push
 
 ```sh
-jekyll build --baseurl "" && node scripts/check-links.mjs
+jekyll build && node scripts/check-links.mjs
 ```
 
 ## Custom domain
 
-The site runs at <https://tvlgiao.github.io/corbel-next-docs/>. To move it to `corbel-next.papathemes.com`:
-
-1. Add a DNS CNAME record `corbel-next` pointing to `tvlgiao.github.io`.
-2. Add a `CNAME` file with `corbel-next.papathemes.com`.
-3. In `_config.yml`, set `url` to `https://corbel-next.papathemes.com` and `baseurl` to `""`.
+The site runs at <https://corbel-next.papathemes.com> (see `CNAME`). The DNS record for `papathemes.com` is a CNAME `corbel-next` pointing to `tvlgiao.github.io`.

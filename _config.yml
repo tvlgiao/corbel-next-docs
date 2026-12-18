@@ -1,8 +1,8 @@
 # Corbel for Next.js documentation: Jekyll site served by GitHub Pages.
 title: "Corbel for Next.js documentation"
 description: Documentation for Corbel Pro and Corbel Lite, the headless Shopify storefronts for Next.js by PapaThemes.
-url: "https://tvlgiao.github.io"
-baseurl: "/corbel-next-docs"
+url: "https://corbel-next.papathemes.com"
+baseurl: ""
 lang: en-US
 
 theme_name: Corbel for Next.js
